@@ -856,4 +856,17 @@
     });
   });
 
+  const eglLogo = document.getElementById('egl-logo');
+  const eglLogoPixelated = document.getElementById('egl-logo-pxl8ed');
+
+  eglLogo.addEventListener('click', () => {
+    eglLogo.style.display = 'none';
+    eglLogoPixelated.style.display = 'block';
+  })
+
+  eglLogoPixelated.addEventListener('click', () => {
+    eglLogo.style.display = 'block';
+    eglLogoPixelated.style.display = 'none';
+  })
+
 })();
