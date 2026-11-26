@@ -10,10 +10,11 @@ categories:
 # Videos in /assets/ (each .mp4 with a .jpg poster), 16:9, from the fermat-explainer project:
 #   fermat-recipe, -spacing, -golden-angle, -add-one, -fibonacci   scenes 1-5 (README: Updating the site)
 #   fermat-between        the "between" scene (the full one, not the YouTube video's short cut)
+#   fermat-drift          the "drift" scene (not in the YouTube video)
 #   fermat-real-boards    scene 6 without the end card (edit/real-boards-16x9 in videokit)
 # The steps below are a stepper (js/site.js section 7): one step at a time, each playing its video once.
 # fermat-recipe is step 1's video, so the hero is hidden; imgurId still gives the post card and link previews.
-# The rule, spacing, golden-angle, add-one, fibonacci and between steps are interactive: js/fermat-embed.js (built by fermat-explainer, npm run
+# The rule, spacing, golden-angle, add-one, fibonacci, between and drift steps are interactive: js/fermat-embed.js (built by fermat-explainer, npm run
 # build:embed) replaces each one's video (data-fermat="…"), which stays as the fallback. The script goes once, after
 # the last embed and before site.js: it mounts every embed above it.
 hideHero: true
@@ -175,13 +176,33 @@ The arm counts are 3, 5, 8, 13, 21 and 34. Put 1, 1 and 2 in front and each numb
   <video class="post lazy" data-poster="/assets/fermat-between.jpg" data-no-lightbox aria-label="A wave of brightness runs through 256 LEDs in the order they were placed, repeating every 21, 34, 27.5, 23, 17, 13 and then 19 LEDs. At 21, 34 and 13, whole spiral arms light at once. In between, the light runs along the arms. A strip shows LEDs 0 to 69 in a row, lit by the same wave." controls muted playsinline data-src="/assets/fermat-between.mp4"></video>
 </div>
 </div>
-<script src="/js/fermat-embed.js"></script>
 
 The arms show up in animations too. Send a wave of brightness through the LEDs in the order they were placed, from the center out, and have it repeat every so many LEDs. The strip shows the first LEDs in a row, lit by the same wave, with a bracket over one repeat.
 
 When the wave repeats every 21 LEDs, LEDs 21 apart light up together. They're on the same arm, so each of the 21 arms lights up all at once. The same thing happens at 13 and 34, with their own arms.
 
 Between two Fibonacci numbers, the LEDs along an arm are at slightly different points in the wave. They light one after another, so the light seems to travel along the arms. Halfway between 21 and 34, at 27.5, it runs in along one set of arms and out along the other, and the LEDs themselves seem to move. Close to a Fibonacci number, the light races along each arm, and at exactly that number the whole arm lights at once.
+
+</section>
+
+<section class="step" id="drift" data-label="Drift" markdown="1">
+
+## Incremental drift
+
+<div class="mb-3" data-fermat="drift">
+<div class="ratio ratio-16x9">
+  <video class="post lazy" data-poster="/assets/fermat-drift.jpg" data-no-lightbox aria-label="256 LEDs, each pulsing a little faster than the one before. They start in step, then drift apart. When each LED is 1, 2, 3 and on up to 8 × 137.5° further through its wave than the last, 1, 2, 3 and on up to 8 arms light. Near each count the arms curl one way, straighten into spokes and curl the other way. Between counts they break up and re-form. Dials show where LEDs 0 to 9 are in their waves." controls muted playsinline data-src="/assets/fermat-drift.mp4"></video>
+</div>
+</div>
+<script src="/js/fermat-embed.js"></script>
+
+Here's another way to light up arms, the one patterns like [Pride2015](https://github.com/FastLED/FastLED/tree/master/examples/Pride2015) use. Give each LED's brightness its own wave, and run LED *n*'s wave *n* times as fast as LED 1's. They start in step, all lit together, then drift apart: each LED gets a little further ahead in its wave than the one before. The dials show where the first ten LEDs are in their waves.
+
+Each LED sits 137.5° around the board from the last. When it's also 137.5° further through its wave, an LED's brightness depends only on its angle around the board, and one arm lights. At 2 × 137.5°, the wave goes around twice for each turn around the board, so two arms light. Every 137.5° the drift adds makes one more arm.
+
+Unlike the arms in the last two sections, these don't have to come in Fibonacci numbers. 4, 6 and 7 arms work just as well, because the light follows each LED's angle, not its neighbors.
+
+Near each count, the arms curl one way, straighten into spokes, and curl the other way as the drift passes through it. Between counts, the arms break up and re-form.
 
 </section>
 
