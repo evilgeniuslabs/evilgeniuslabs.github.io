@@ -29,7 +29,7 @@ It consists of 256 SK9822-EC20 RGB LEDs, arranged into a circular <a href="https
 
 I have created several LED art pieces in Fibonacci patterns. They are all very labor intensive to create, and so are fairly expensive and limited in quantity. I wanted to come up with a Fibonacci layout that was at least slightly easier to create, and therefore more affordable.
 
-I have RGB LEDs in just about every form they come: strips, strings, rings, discs, etc. The LEDs on most discs are arranged in very regular rings. Fibonacci256 is different. The LEDs are arranged in a Fibonacci distribution. The makes the layout very organic and seemingly messy. But with the proper animation, spiral patterns emerge with spectacular results.
+I have RGB LEDs in just about every form they come: strips, strings, rings, discs, etc. The LEDs on most discs are arranged in very regular rings. Fibonacci256 is different. The LEDs are arranged in a Fibonacci distribution. This makes the layout very organic and seemingly messy. But with the proper animation, spiral patterns emerge with spectacular results.
 
 The PCB includes 17 0.1uF decoupling capacitors. The top and bottom of the PCB are large 5V and GND planes, to allow for the large amount of current required by the 256 LEDs. The LEDs can be driven at up to 30MHz for insanely high frame rates. They also support 8bit color per channel, like WS2812, but also 5bit brightness control. This allows for much better color depth at low brightness.
 
@@ -188,3 +188,157 @@ The sequencer can be configured via the web interface over wi-fi in the followin
 - Black SMOBC (solder mask over bare copper)
 - HASL (Hot Air Solder Leveling)
 - Designed and assembled in the US by Evil Genius Labs
+
+## Assembly Instructions
+
+<img alt="3D render of the assembled Fibonacci256 HDR case from the side" src="/images/f256-eh/case-1.png" class="img-thumbnail" style="width: 320px" />
+<img alt="Exploded 3D render of the acrylic front, diffuser grid, LED PCB and back panel with screws" src="/images/f256-eh/case-7.png" class="img-thumbnail" style="width: 320px" />
+<img alt="Exploded side-view render of the case layers with screws and standoffs" src="/images/f256-eh/case-6.png" class="img-thumbnail" style="width: 320px" />
+
+There are two sets of instructions below:
+
+- [Case Kit Assembly](#case-kit-assembly): putting the LED PCB into the acrylic case. Use these with any controller: Pixelblaze, ESP32, Arduino, etc.
+- [Building It with a Pixelblaze](#building-it-with-a-pixelblaze): how I build mine, with a Pixelblaze, my power board, and JST-XH wiring. This is what you get with the Fully Assembled option.
+
+### Case Kit Assembly
+
+**Note:** The Case Kit includes only the parts listed below. It does **not** include a controller, power supply, connectors, or wiring. Choosing and connecting those is up to you.
+
+#### Case Kit Parts
+
+- 1 x Acrylic front with Voronoi pattern etch
+- 1 x Voronoi grid
+- 1 x Fibonacci256 HDR LED PCB
+- 1 x Acrylic back with Pixelblaze mounting holes
+- 4 x M2x12mm screws
+- 4 x M2x10mm standoffs
+- 4 x M2x6mm screws
+
+#### Case Steps
+
+1. Arrange the acrylic front, diffuser grid, and LED PCB as shown. Note the position of the Voronoi grid on the front and grid pieces, they should line up. The connectors on the LED PCB should be on the top.
+
+   <img alt="The acrylic front, Voronoi diffuser grid and LED PCB laid out side by side" src="/images/f256-eh/case1.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Flip the acrylic front over, then flip the Voronoi grid over and place its flat side on the glossy side of the acrylic front. Then flip the LED PCB over and place it on the grid's feet, lining up all of the mounting holes on all three pieces.
+
+   <img alt="Edge view of the LED PCB, diffuser grid and acrylic front stacked together, held in a hand" src="/images/f256-eh/case2.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Insert M2x12mm screws into each of the holes in the front of the acrylic, making sure each screw extends through the acrylic, grid, and PCB.
+
+   <img alt="Close-up of a screw through the front acrylic and stack, extending out the back" src="/images/f256-eh/case3.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Hand-tighten M2x10mm standoffs onto each of the screws.
+
+   <img alt="Stack with M2x10mm standoffs threaded onto the screws" src="/images/f256-eh/case4.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Connect your controller and power to the LED PCB. The input holes are on the right side of the back of the LED PCB, marked 5V, CI, DI, and G. The output holes on the left side, marked 5V, CO, DO, and G, can be used to chain more LEDs. How you connect and route the wires is up to you.
+1. Place the back panel onto the standoffs, lining up the screw holes. Insert and hand-tighten M2x6mm screws.
+
+### Building It with a Pixelblaze
+
+This is how I build mine, and what you get with the Fully Assembled option. The Case Kit doesn't include any of these parts.
+
+#### Pixelblaze Parts
+
+- [Pixelblaze V3 Standard](https://shop.electromage.com/products/pixelblaze-v3-standard-wifi-led-controller)
+- [Pixelblaze Sensor Expansion Board](https://shop.electromage.com/products/pixelblaze-sensor-expansion-board)
+- Power board: my own PCB, not sold separately
+- 5V power supply
+- JST-XH connectors and wiring, from a [JST-XH wiring kit](https://link.amazon/B09vGpdTM), or a [wiring kit with crimper](https://link.amazon/B07HIJQ8S) to make your own:
+  - 3 x 4-pin JST-XH connectors: 1 for the Pixelblaze and 2 for the LED PCB
+  - 1 x 3-pin JST-XH connector for the power board
+  - 1 x four-wire harness with 4-pin JST-XH ends
+  - 1 x two-wire power harness with a 3-pin JST-XH end for the power board and a 4-pin end for the LED PCB
+- Mounting hardware, such as this [M2 nylon hex standoff assortment](https://link.amazon/B06VwsvHv):
+  - 8 x M2x5mm screws
+  - 4 x M2x7mm standoffs
+  - 2 x M2x10mm screws
+  - 2 x M2x10mm standoffs
+- Soldering iron and solder
+
+#### Pixelblaze Assembly
+
+Pixelblaze output:
+
+1. Place the 4 pin JST-XH connector into the holes on the left side of the Pixelblaze (GND, DAT, CLK, and 5V).
+1. Flip it over and solder all four pins.
+
+<img alt="Back of the Pixelblaze v3.6 with a 4-pin connector soldered on" src="/images/pixelblaze/pb3.jpg" class="img-thumbnail" style="width: 320px" />
+
+Pixelblaze expansion pins:
+
+1. Place the 7 pin header that came with the Pixelblaze Sensor Expansion in the holes in the bottom right corner of the **Pixelblaze**, not the expansion board. Note that the GND, RST, 3v3, RX, TX, IO0, and IO25 should have pins, and that IO26 will not have a pin.
+1. Ensure the 7 pin header is inserted all the way down, and that there are pins in the GND, 3v3, and RX holes on the Pixelblaze.
+1. Flip the Pixelblaze over and solder at least the GND, 3v3, and RX pins.
+
+<img alt="Back of the Pixelblaze v3.6 with the GND, 3v3 and RX pins soldered" src="/images/pixelblaze/pb2.jpg" class="img-thumbnail" style="width: 320px" />
+
+Pixelblaze Sensor Expansion Board:
+
+<img alt="Pixelblaze v3.6 next to the Pixelblaze Sensor Expansion board" src="/images/pixelblaze/pb1.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. With the Pixelblaze right-side up, with the pins pointing upwards, flip the Sensor Expansion Board over so the audio input jack is on the bottom, pointing down.
+1. Place the sensor board onto the Pixelblaze pins.
+1. Ensure that the GND, 3v3, and RX pins on the Pixelblaze are lined up and inserted into the GND, 3v3, and TX pins on the Sensor Expansion board. Note that the TX pin on the Sensor Expansion board is connected to the RX pin on the Pixelblaze
+1. The top of the audio input jack should be flush with, and not extend beyond the bottom of the Pixelblaze PCB.
+1. Double-check the pins are aligned and match up one more time.
+1. Solder at least the GND, 3v3, and TX pins on the Sensor Expansion board.
+
+<img alt="Pixelblaze with the Sensor Expansion board stacked on it" src="/images/pixelblaze/pb4.jpg" class="img-thumbnail" style="width: 320px" />
+
+#### Power Board Assembly
+
+1. Insert the three-pin JST-XH connector into the power board as shown, flip it over, and solder the pins.
+1. Insert the power connector into the power board as shown, flip it over, and solder the pins.
+
+   <img alt="Power board with a 5.5x2.1mm barrel jack and a connector soldered on" src="/images/f256-eh/power-pcb.jpg" class="img-thumbnail" style="width: 320px" />
+
+#### LED PCB Connectors
+
+1. The plastic fins on the JST-XH connectors may extend past the edge of the LED PCB when inserted. If so, they can be trimmed with a pair of wire cutters:
+
+   <img alt="Trimming the plastic fins of a JST-XH connector with flush cutters" src="/images/f256-eh/jst1.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Insert the JST-XH connectors with the white plastic on the back of the LED PCB. The metal legs should be on the front, the side with the LEDs:
+
+   <img alt="JST-XH connector inserted on the back of the LED PCB, pins labeled 5V, CI, DI and G" src="/images/f256-eh/jst2.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Flip the board over and solder all of the pins on both connectors.
+
+   <img alt="Front of the LED PCB with the connector pins soldered through" src="/images/f256-eh/jst3.jpg" class="img-thumbnail" style="width: 320px" />
+
+#### Mounting and Wiring
+
+1. Follow the first four [Case Steps](#case-steps) to assemble the acrylic front, grid, and LED PCB.
+1. Insert M2x5mm screws into the four holes shown here, starting from the matte side, out of the glossy side, and hand-tighten M2x7mm standoffs onto them.
+
+   <img alt="Back panel with M2x5mm screws inserted in four holes" src="/images/f256-eh/case5.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Insert M2x10mm screws into the two holes shown here, and hand-tighten M2x10mm standoffs onto them.
+
+   <img alt="Back panel with M2x10mm screws and standoffs in two more holes" src="/images/f256-eh/case6.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Place the Pixelblaze and power board onto the standoffs, insert M2x5mm screws into the holes shown here, and hand-tighten them.
+
+   <img alt="Pixelblaze and power board mounted on the back panel, next to the LED assembly" src="/images/f256-eh/case7.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Insert the three-pin end of the two-wire power harness into the connector on the power board.
+1. Insert either end of the four wire harness into the connector on the Pixelblaze.
+
+   <img alt="Four-wire harness connected to the Pixelblaze on the back panel" src="/images/f256-eh/wiring1.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Bend a loop into both wires, and cross them in the middle, as shown:
+
+   <img alt="Bending a loop into the harness wires and crossing them in the middle" src="/images/f256-eh/wiring2.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Holding the wires, flip the back panel over and place it over the LED PCB as shown:
+
+   <img alt="Holding the wires while flipping the back panel over onto the LED PCB" src="/images/f256-eh/wiring3.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Insert the four-pin end of the two-wire power harness into the output connector (marked 5V, CO, DO, G) on the left side of the back of the LED PCB.
+1. Insert the four-wire harness into the input connector (marked 5V, CI, DI, G) on the right side of the back of the LED PCB.
+
+   <img alt="Four-wire harness plugged into the LED PCB input connector, back panel in place" src="/images/f256-eh/wiring4.jpg" class="img-thumbnail" style="width: 320px" />
+
+1. Place the back panel onto the standoffs, lining up the screw holes. Insert and hand-tighten M2x6mm screws.
