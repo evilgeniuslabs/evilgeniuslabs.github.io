@@ -49,6 +49,9 @@
 - name: AMD Ryzen 7 I700X
   imgurId: YzwC4U0
 
+- name: AMD Ryzen 9 5950X
+  imgurId: zIJ2FOM
+
 - name: Atheros AR9170
   imgurId: YL69ozC
 
@@ -156,6 +159,9 @@
 
 - name: IBM PowerPC 604e
   imgurId: LK375TS
+
+- name: Intel Core 2 Quad Q9650 3GHz
+  imgurId: GHkc3m5
 
 - name: Intel D8086-2
   imgurId: 95CVxp2
