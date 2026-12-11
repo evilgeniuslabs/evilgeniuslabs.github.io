@@ -3,7 +3,7 @@ layout: post
 title: Macrochips
 sortKey: Macrochips
 id: macrochips
-imgurId: 8DAWWY7.jpg
+imgurId: macrochips/8DAWWY7.jpg
 excerpt: Laser engraved, 4 inch slate tile microchip coasters.
 categories:
   - portfolio
@@ -49,8 +49,8 @@ I have made {{ site.data.macrochips | size }} different macrochip designs so far
   <div class="col-12 col-sm-6 col-md-4" id="{{ macrochip.name }}">
     <div class="card h-100">
       <div class="ratio ratio-4x3">
-        <a href="/assets/{{ macrochip.imgurId }}.jpg">
-          <img src="/assets/{{ macrochip.imgurId }}.jpg" alt="{{ macrochip.name }}" loading="lazy">
+        <a href="/assets/macrochips/{{ macrochip.imgurId }}.jpg">
+          <img src="/assets/macrochips/{{ macrochip.imgurId }}.jpg" alt="{{ macrochip.name }}" loading="lazy">
         </a>
       </div>
       <div class="card-body">

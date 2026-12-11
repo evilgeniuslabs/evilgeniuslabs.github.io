@@ -2,18 +2,18 @@
 layout: post
 title: Why Fibonacci?
 id: why-fibonacci
-imgurId: fermat-recipe.mp4
+imgurId: fermat/recipe.mp4
 excerpt: Interactive animations show why a Fermat spiral beats a grid or rings, why the angle is 137.508°, and where the Fibonacci numbers come from.
 categories:
   - blog
   - portfolio
-# Videos in /assets/ (each .mp4 with a .jpg poster), 16:9, from the fermat-explainer project:
-#   fermat-recipe, -spacing, -golden-angle, -add-one, -fibonacci   scenes 1-5 (README: Updating the site)
-#   fermat-between        the "between" scene (the full one, not the YouTube video's short cut)
-#   fermat-drift          the "drift" scene (not in the YouTube video)
-#   fermat-real-boards    scene 6 without the end card (edit/real-boards-16x9 in videokit)
+# Videos in /assets/fermat/ (each .mp4 with a .jpg poster), 16:9, from the fermat-explainer project:
+#   recipe, spacing, golden-angle, add-one, fibonacci   scenes 1-5 (README: Updating the site)
+#   between        the "between" scene (the full one, not the YouTube video's short cut)
+#   drift          the "drift" scene (not in the YouTube video)
+#   real-boards    scene 6 without the end card (edit/real-boards-16x9 in videokit)
 # The steps below are a stepper (js/site.js section 7): one step at a time, each playing its video once.
-# fermat-recipe is step 1's video, so the hero is hidden; imgurId still gives the post card and link previews.
+# recipe is step 1's video, so the hero is hidden; imgurId still gives the post card and link previews.
 # The rule, spacing, golden-angle, add-one, fibonacci, between and drift steps are interactive: js/fermat-embed.js (built by fermat-explainer, npm run
 # build:embed) replaces each one's video (data-fermat="…"), which stays as the fallback. The script goes once, after
 # the last embed and before site.js: it mounts every embed above it.
@@ -42,7 +42,7 @@ Every Fibonacci board I make, from the tiny [One Inch Fibonacci64](/one-inch-fib
 
 <div class="mb-3" data-fermat="recipe">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-recipe.jpg" data-no-lightbox aria-label="Starting at the center, LEDs are placed one at a time: increase the radius a little, add an LED, turn 137.508°. It speeds up until 256 LEDs form a spiral." controls muted playsinline data-src="/assets/fermat-recipe.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/recipe.jpg" data-no-lightbox aria-label="Starting at the center, LEDs are placed one at a time: increase the radius a little, add an LED, turn 137.508°. It speeds up until 256 LEDs form a spiral." controls muted playsinline data-src="/assets/fermat/recipe.mp4"></video>
 </div>
 </div>
 
@@ -66,7 +66,7 @@ Every LED on every¹ Fibonacci board is placed by those rules. LED *n* sits *n* 
 
 <div class="mb-3" data-fermat="golden-angle">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-golden-angle.jpg" data-no-lightbox aria-label="600 LEDs placed at different turning angles. 90°, 120° and 135° make straight spokes, 137° and 137.5° bunch into arms, and the golden angle, 137.508°, spreads them evenly. A gauge shows how close the nearest two LEDs get." controls muted playsinline data-src="/assets/fermat-golden-angle.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/golden-angle.jpg" data-no-lightbox aria-label="600 LEDs placed at different turning angles. 90°, 120° and 135° make straight spokes, 137° and 137.5° bunch into arms, and the golden angle, 137.508°, spreads them evenly. A gauge shows how close the nearest two LEDs get." controls muted playsinline data-src="/assets/fermat/golden-angle.mp4"></video>
 </div>
 </div>
 
@@ -119,7 +119,7 @@ Angles past 180° just mirror these: 222.492° (360° − 137.508°) makes the s
 
 <div class="mb-3" data-fermat="spacing">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-spacing.jpg" data-no-lightbox aria-label="256 LEDs on a spiral, each with its share of the board shaded. Dashed circles through LEDs 64, 128, 192 and 256 each enclose 64 more LEDs. With LED n at radius n, the circles are evenly spaced, and the LEDs are crowded in the middle and far apart at the edge. With the radius at √n, every ring has the same area and the LEDs are evenly spaced. When the radius grows more slowly, the middle has gaps and the edge is crowded." controls muted playsinline data-src="/assets/fermat-spacing.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/spacing.jpg" data-no-lightbox aria-label="256 LEDs on a spiral, each with its share of the board shaded. Dashed circles through LEDs 64, 128, 192 and 256 each enclose 64 more LEDs. With LED n at radius n, the circles are evenly spaced, and the LEDs are crowded in the middle and far apart at the edge. With the radius at √n, every ring has the same area and the LEDs are evenly spaced. When the radius grows more slowly, the middle has gaps and the edge is crowded." controls muted playsinline data-src="/assets/fermat/spacing.mp4"></video>
 </div>
 </div>
 
@@ -139,7 +139,7 @@ With equal area for every LED, the pixel density is the same all the way across 
 
 <div class="mb-3" data-fermat="add-one">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-add-one.jpg" data-no-lightbox aria-label="A Fermat spiral, a hex grid, a square grid and concentric rings grow one LED at a time, from 1 to 1024. The hex grid is only a hexagon at 7, 19, 37… LEDs, the square grid only square at square numbers and the rings only tidy when full, but the spiral stays round at every count." controls muted playsinline data-src="/assets/fermat-add-one.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/add-one.jpg" data-no-lightbox aria-label="A Fermat spiral, a hex grid, a square grid and concentric rings grow one LED at a time, from 1 to 1024. The hex grid is only a hexagon at 7, 19, 37… LEDs, the square grid only square at square numbers and the rings only tidy when full, but the spiral stays round at every count." controls muted playsinline data-src="/assets/fermat/add-one.mp4"></video>
 </div>
 </div>
 
@@ -155,7 +155,7 @@ The spiral is an even, round disc at every count, and adding an LED never moves 
 
 <div class="mb-3" data-fermat="fibonacci">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-fibonacci.jpg" data-no-lightbox aria-label="Lines join every LED, then every 2nd, 3rd, 5th, 8th, 13th, 21st and 34th LED of a 256-LED spiral. The first two zigzag. From every 3rd on, they form 3, 5, 8, 13, 21 and 34 spiral arms, straighter each time. It ends on the Fibonacci numbers." controls muted playsinline data-src="/assets/fermat-fibonacci.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/fibonacci.jpg" data-no-lightbox aria-label="Lines join every LED, then every 2nd, 3rd, 5th, 8th, 13th, 21st and 34th LED of a 256-LED spiral. The first two zigzag. From every 3rd on, they form 3, 5, 8, 13, 21 and 34 spiral arms, straighter each time. It ends on the Fibonacci numbers." controls muted playsinline data-src="/assets/fermat/fibonacci.mp4"></video>
 </div>
 </div>
 
@@ -173,7 +173,7 @@ The arm counts are 3, 5, 8, 13, 21 and 34. Put 1, 1 and 2 in front and each numb
 
 <div class="mb-3" data-fermat="between">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-between.jpg" data-no-lightbox aria-label="A wave of brightness runs through 256 LEDs in the order they were placed, repeating every 21, 34, 27.5, 23, 17, 13 and then 19 LEDs. At 21, 34 and 13, whole spiral arms light at once. In between, the light runs along the arms. A strip shows LEDs 0 to 69 in a row, lit by the same wave." controls muted playsinline data-src="/assets/fermat-between.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/between.jpg" data-no-lightbox aria-label="A wave of brightness runs through 256 LEDs in the order they were placed, repeating every 21, 34, 27.5, 23, 17, 13 and then 19 LEDs. At 21, 34 and 13, whole spiral arms light at once. In between, the light runs along the arms. A strip shows LEDs 0 to 69 in a row, lit by the same wave." controls muted playsinline data-src="/assets/fermat/between.mp4"></video>
 </div>
 </div>
 
@@ -191,7 +191,7 @@ Between two Fibonacci numbers, the LEDs along an arm are at slightly different p
 
 <div class="mb-3" data-fermat="drift">
 <div class="ratio ratio-16x9">
-  <video class="post lazy" data-poster="/assets/fermat-drift.jpg" data-no-lightbox aria-label="256 LEDs, each pulsing a little faster than the one before. They start in step, then drift apart. When each LED is 1, 2, 3 and on up to 8 × 137.5° further through its wave than the last, 1, 2, 3 and on up to 8 arms light. Near each count the arms curl one way, straighten into spokes and curl the other way. Between counts they break up and re-form. Dials show where LEDs 0 to 9 are in their waves." controls muted playsinline data-src="/assets/fermat-drift.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/drift.jpg" data-no-lightbox aria-label="256 LEDs, each pulsing a little faster than the one before. They start in step, then drift apart. When each LED is 1, 2, 3 and on up to 8 × 137.5° further through its wave than the last, 1, 2, 3 and on up to 8 arms light. Near each count the arms curl one way, straighten into spokes and curl the other way. Between counts they break up and re-form. Dials show where LEDs 0 to 9 are in their waves." controls muted playsinline data-src="/assets/fermat/drift.mp4"></video>
 </div>
 </div>
 <script src="/js/fermat-embed.js"></script>
@@ -211,7 +211,7 @@ Near each count, the arms curl one way, straighten into spokes, and curl the oth
 ## Real boards
 
 <div class="ratio ratio-16x9 mb-3">
-  <video class="post lazy" data-poster="/assets/fermat-real-boards.jpg" data-no-lightbox aria-label="The animated spiral fades into video of a real Fibonacci256 lit with the same pattern, followed by clips of four more Fibonacci boards." controls muted playsinline data-src="/assets/fermat-real-boards.mp4"></video>
+  <video class="post lazy" data-poster="/assets/fermat/real-boards.jpg" data-no-lightbox aria-label="The animated spiral fades into video of a real Fibonacci256 lit with the same pattern, followed by clips of four more Fibonacci boards." controls muted playsinline data-src="/assets/fermat/real-boards.mp4"></video>
 </div>
 
 The video shows a real [Fibonacci256](/fibonacci256), then the [One Inch Fibonacci64](/one-inch-fibonacci64), [One Inch Fibonacci128](/one-inch-fibonacci128), [Fibonacci512](/fibonacci512-hdr-pixelblaze) and [Fibonacci1024](/fibonacci1024). All of them follow the same rules.
